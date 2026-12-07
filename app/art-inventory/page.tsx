@@ -1,6 +1,7 @@
 import { loadInventory } from "../../lib/art-inventory";
 import InventoryView from "./inventory-view";
 import ArtInventoryShell from "./art-inventory-shell";
+import OwnerReview from "./owner-review";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Cartilla Visual Studio — Lessons, Artwork, Motion, Audio & Games" };
 
@@ -16,6 +17,11 @@ export default async function Page({
   }>;
 }) {
   const { ref, slot, book, f, tab } = await searchParams;
+  if (!tab) {
+    // The review launcher works independently of the historical archive.
+    const inv = await loadInventory(ref).catch(() => undefined);
+    return <ArtInventoryShell><OwnerReview inv={inv}/></ArtInventoryShell>;
+  }
   try {
     const inv = await loadInventory(ref);
     return (
