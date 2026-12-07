@@ -1,3 +1,40 @@
+# December 7, 2026 — Owner review and recovery center
+
+**Current official Hub:** main `c919e60c55e032b1cddfe845903801bb60b0da04`; Vercel production deployment `dpl_F53k7M7wUad7319qDe6xbs4uZobv` reports READY at the same revision. Browser behavior has not been retested in this session. The earlier sections below are historical, not current status.
+
+## Repository and release map
+
+```mermaid
+flowchart TD
+ M[Official Hub main and production] --> O[Existing Overview and Visual Inventory]
+ M -.-> R[Owner Review candidate: feat/owner-review-recovery]
+ M -.-> P[Existing open work: #45 visual studio, #28 Tutor source refresh, #63 agent studio]
+ R --> A[Play and review actual Cartilla and LANY features]
+ R --> B[Read-only branch inventory and exact-revision comparisons]
+ R --> V[Preview build, browser checks and owner decision pending]
+ V -.-> L[Authorized release only after approval]
+```
+
+## This session's work map
+
+```mermaid
+flowchart LR
+ Q[Reuse existing Command Center] --> S[Existing live inventory and historical recovery evidence]
+ S --> C[Owner Review page + homepage entry + read-only API]
+ C --> T[Exact recorded application links and local visual decisions]
+ C --> G[Public branch list and comparison; no deletions]
+ T --> W[NOT TESTED: preview on phone and desktop]
+ G --> W
+ W --> P[Separate owner publication approval]
+```
+
+- Coverage: 12 registered games, seven practice modes, 24 lessons, 88 available Workbook pages, 62 Flip Chart sheets, key visual interactions and LANY customer-facing areas. Page and sheet entries navigate within real lessons, not guessed direct-page routes.
+- The December 7 recovery heads (#1324–#1328 and #1073) had no matching Vercel deployments when checked. No older candidate is represented as current.
+- Owner decisions are local to the browser, exportable, and not release authorization. No private data is stored in the public repository. Branch comparison is not deletion clearance. No external repository, production, authentication or spending changes.
+- New code revision before this documentation checkpoint: `20b0b5b3070672268d97196ba1d00a815954a3e3`. Build and actual browser verification still required.
+
+---
+
 # OWNER VISUAL STATUS — NBO OPERATIONS HUB
 
 **Repository:** `https://github.com/ejnburrows-rgb/Command-Center-`  
