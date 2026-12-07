@@ -22,6 +22,7 @@ if(tab==="Visualizer")return <DataVisualizer/>;
 if(tab==="GitHub")return <GithubPanel projects={feed.projects}/>;
 if(tab==="AI Operations"||tab==="Evidence"||tab==="Knowledge")return <AIOperations projects={feed.projects} view={tab==="AI Operations"?"operations":tab==="Evidence"?"evidence":"knowledge"}/>;
 return <>{tab!=="Hub"&&tab!=="Best Practices"&&tab!=="Prompts"&&<div className="page-title"><div><p className="eyebrow">NBO · OPERATIONS CONTROL</p><h1>{tab}</h1><p>{sub[tab]}</p></div></div>}{(error||feed.errors>0)&&<div className="warning">GitHub status {error?"unavailable: "+error:"limited for "+feed.errors+" repositories"}. <button onClick={refresh}>Retry</button></div>}
+{tab==="Hub"&&<a href="/owner-review" style={{display:"block",padding:"18px 20px",margin:"0 0 18px",borderRadius:14,background:"#183e47",color:"#ffffff",fontSize:20,fontWeight:800,textDecoration:"none"}}>Owner Review — play, compare & recover →</a>}
 {tab==="Hub"&&<PlainEnglishHQ projects={feed.projects} busy={loading} onOpen={onOpen} onSection={navigate} refresh={refresh}/>}
 {tab==="Hub"&&<details className="hq-tech-drawer"><summary className="hq-tech-drawer-summary"><span><strong>Technical Details &amp; Network Map</strong><small>Expand to inspect the interactive Project Mind Map, Jules bot ownership (#18), Gretel release bar, and raw GitHub work queue</small></span><span className="hq-tech-drawer-cta">Expand / Collapse ▾</span></summary><div className="hq-tech-drawer-body">
 {tab==="Hub"&&<JulesAssignment/>}
