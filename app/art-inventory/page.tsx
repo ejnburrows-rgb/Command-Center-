@@ -17,11 +17,7 @@ export default async function Page({
   }>;
 }) {
   const { ref, slot, book, f, tab } = await searchParams;
-  if (!tab) {
-    // The review launcher works independently of the historical archive.
-    const inv = await loadInventory(ref).catch(() => undefined);
-    return <ArtInventoryShell><OwnerReview inv={inv}/></ArtInventoryShell>;
-  }
+  if (!tab) return <OwnerReview/>;
   try {
     const inv = await loadInventory(ref);
     return (
