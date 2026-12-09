@@ -2,12 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
-test("the home route renders the project mind map before the existing mission dashboard",()=>{
- const entry=read("app/hub-content.tsx");
- assert.match(entry,/import MissionActionMap from "\.\/mission-action-map"/);
- assert.match(entry,/tab==="Hub"&&<MissionActionMap projects=\{feed\.projects\} busy=\{loading\}\/>/);
- assert.ok(entry.indexOf("<MissionActionMap")<entry.indexOf("<Home projects="));
-});
+test("advanced repository network is preserved in Visualizer instead of crowding the home dashboard",()=>{const entry=read("app/hub-content.tsx");assert.match(entry,/import MissionActionMap/);assert.match(entry,/Advanced repository network/);assert.match(entry,/<MissionActionMap projects=\{feed\.projects\} busy=\{loading\}/);assert.match(entry,/<DirectorBoard/);});
 test("mind map expands real GitHub task branches instead of static project label lines",()=>{
  const view=read("app/mission-action-map.tsx");
  const graph=read("app/mission-network.tsx");

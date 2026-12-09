@@ -1,3 +1,63 @@
+# Director dashboard visual revision — December 9, 2026
+Owner rejected the first version as cluttered and outdated. Revised default screen now presents two project cards, with one planned next action each and real counts of tracked open GitHub proposals (or unknown when source is stale). All workstream rows and the linked graph are behind View project. Prompt library, full visualizer, document links, existing tools and theme controls remain reachable. No records deleted. No write-back or agent activity claimed. Existing draft PR #64 retained; production unchanged. Build and real viewport acceptance must be verified separately.
+
+---
+
+# December 9, 2026 — Two-project director dashboard candidate
+
+Scope: simplify the existing NBO Operations Hub, not create a new dashboard or change Cartilla/LANY source. The homepage shows two projects only; existing prompts, visualizer, colors/day-night, owner review, artwork inventory and secondary tools remain available. No historical content deleted.
+
+## Map A — project and release evidence
+- Cartilla: canonical queue #877. Five workstreams #1324–1328, plus existing Tutor #1073; live GitHub open-list snapshots distinguish draft/open/unavailable, not agent execution. Earlier Dec 9 check: main 5e1c8378; latest READY production 3c559eea. Do not treat this dated revision as a fresh deployment check.
+- LANY: existing #50, not merged at earlier Dec 9 check; contact receiver not verified. Main and latest READY production were 6bcacafd. Business decisions remain owner-gated.
+- Command Center: existing owner-review draft #64, based on the existing branch. No main merge or manual deployment authorized.
+
+## Map B — requested work
+Two-project overview → existing Linear assignment/document links → real GitHub evidence + explicit source timestamp → optional graphs/design preferences → repaired prompt library (repository API fields normalized; full text and metadata displayed). Private custom prompts remain device-local; no public write API. GitHub-linked status is cached and read-only; write-back, autonomous dispatch and end-to-end browser acceptance are not established by this checkpoint. Existing secondary screens remain accessible without deletion.
+
+Completion targets: Dec 9 games/source/images; Dec 10 Tutor/audio/stability; Dec 11 commercial review; Dec 12 acceptance decisions. The canonical queue and latest approvals supersede dated targets.
+
+Earlier status and owner-review records follow unchanged.
+
+---
+
+# December 7, 2026 — Owner review and recovery center
+
+**Current official Hub:** main `c919e60c55e032b1cddfe845903801bb60b0da04`; Vercel production deployment `dpl_F53k7M7wUad7319qDe6xbs4uZobv` reports READY at the same revision. Browser behavior has not been retested in this session. The earlier sections below are historical, not current status.
+
+## Repository and release map
+
+```mermaid
+flowchart TD
+ M[Official Hub main and production] --> O[Existing Overview and Visual Inventory]
+ M -.-> R[Owner Review candidate: feat/owner-review-recovery]
+ M -.-> P[Existing open work: #45 visual studio, #28 Tutor source refresh, #63 agent studio]
+ R --> A[Play and review actual Cartilla and LANY features]
+ R --> B[Read-only branch inventory and exact-revision comparisons]
+ R --> V[Preview build, browser checks and owner decision pending]
+ V -.-> L[Authorized release only after approval]
+```
+
+## This session's work map
+
+```mermaid
+flowchart LR
+ Q[Reuse existing Command Center] --> S[Existing live inventory and historical recovery evidence]
+ S --> C[Owner Review page + homepage entry + read-only API]
+ C --> T[Exact recorded application links and local visual decisions]
+ C --> G[Public branch list and comparison; no deletions]
+ T --> W[NOT TESTED: preview on phone and desktop]
+ G --> W
+ W --> P[Separate owner publication approval]
+```
+
+- Coverage: 12 registered games, seven practice modes, 24 lessons, 88 available Workbook pages, 62 Flip Chart sheets, key visual interactions and LANY customer-facing areas. Page and sheet entries navigate within real lessons, not guessed direct-page routes.
+- The December 7 recovery heads (#1324–#1328 and #1073) had no matching Vercel deployments when checked. No older candidate is represented as current.
+- Owner decisions are local to the browser, exportable, and not release authorization. No private data is stored in the public repository. Branch comparison is not deletion clearance. No external repository, production, authentication or spending changes.
+- New code revision before this documentation checkpoint: `20b0b5b3070672268d97196ba1d00a815954a3e3`. Build and actual browser verification still required.
+
+---
+
 # OWNER VISUAL STATUS — NBO OPERATIONS HUB
 
 **Repository:** `https://github.com/ejnburrows-rgb/Command-Center-`  

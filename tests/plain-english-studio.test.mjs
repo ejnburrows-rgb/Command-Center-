@@ -4,13 +4,7 @@ import { readFileSync } from "node:fs";
 
 const read = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 
-test("homepage renders PlainEnglishHQ first and wraps technical panels inside an expandable drawer", () => {
-  const content = read("app/hub-content.tsx");
-  assert.match(content, /import PlainEnglishHQ from "\.\/plain-english-hq"/);
-  assert.match(content, /<PlainEnglishHQ projects=\{feed\.projects\}/);
-  assert.match(content, /<details className="hq-tech-drawer">/);
-  assert.ok(content.indexOf("<PlainEnglishHQ") < content.indexOf("<details className=\"hq-tech-drawer\">"));
-});
+test("homepage renders the two-project director board, keeping advanced graph on its own route",()=>{const content=read("app/hub-content.tsx");assert.match(content,/import DirectorBoard/);assert.match(content,/<DirectorBoard projects=\{feed\.projects\}/);assert.match(content,/Advanced repository network/);assert.doesNotMatch(content,/<JulesAssignment/);});
 
 test("Desktop coding IDE themes (Tokyo Night, Catppuccin, Dracula Cyan, Cursor Carbon) are configured", () => {
   const prefs = read("app/premium-preferences.tsx");
