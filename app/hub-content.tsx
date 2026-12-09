@@ -19,7 +19,7 @@ if(current)return <ProjectView project={current} onBack={onBack}/>;
 if(tab==="Visualizer")return <><DataVisualizer/><details className="hq-tech-drawer"><summary className="hq-tech-drawer-summary">Advanced repository network</summary><p>Historical task labels may be stale; GitHub evidence is not an agent session.</p><MissionActionMap projects={feed.projects} busy={loading}/></details></>;
 if(tab==="GitHub")return <GithubPanel projects={feed.projects}/>;
 if(tab==="AI Operations"||tab==="Evidence"||tab==="Knowledge")return <AIOperations projects={feed.projects} view={tab==="AI Operations"?"operations":tab==="Evidence"?"evidence":"knowledge"}/>;
-return <>{tab!=="Hub"&&tab!=="Best Practices"&&tab!=="Prompts"&&<div className="page-title"><div><p className="eyebrow">NBO · OPERATIONS CONTROL</p><h1>{tab}</h1><p>{sub[tab]}</p></div></div>}{(error||feed.errors>0)&&<div className="warning">GitHub status {error?"unavailable: "+error:"limited for "+feed.errors+" repositories"}. <button onClick={refresh}>Retry</button></div>}
+return <>{tab!=="Hub"&&tab!=="Best Practices"&&tab!=="Prompts"&&<div className="page-title"><div><p className="eyebrow">NBO · OPERATIONS CONTROL</p><h1>{tab}</h1><p>{sub[tab]}</p></div></div>}{tab!=="Hub"&&(error||feed.errors>0)&&<div className="warning">GitHub status {error?"unavailable: "+error:"limited for "+feed.errors+" repositories"}. <button onClick={refresh}>Retry</button></div>}
 {tab==="Hub"&&<DirectorBoard projects={feed.projects} busy={loading} refresh={refresh}/>}
 {tab==="Projects"&&<Projects projects={feed.projects} busy={loading} onOpen={onOpen} refresh={refresh}/>}
 

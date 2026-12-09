@@ -1,3 +1,8 @@
+# Director dashboard visual revision — December 9, 2026
+Owner rejected the first version as cluttered and outdated. Revised default screen now presents two project cards, with one planned next action each and real counts of tracked open GitHub proposals (or unknown when source is stale). All workstream rows and the linked graph are behind View project. Prompt library, full visualizer, document links, existing tools and theme controls remain reachable. No records deleted. No write-back or agent activity claimed. Existing draft PR #64 retained; production unchanged. Build and real viewport acceptance must be verified separately.
+
+---
+
 # December 9, 2026 — Two-project director dashboard candidate
 
 Scope: simplify the existing NBO Operations Hub, not create a new dashboard or change Cartilla/LANY source. The homepage shows two projects only; existing prompts, visualizer, colors/day-night, owner review, artwork inventory and secondary tools remain available. No historical content deleted.

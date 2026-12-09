@@ -15,7 +15,7 @@ export default function HubShell({tab,current,projects,menu,setMenu,loading,erro
  const [open,setOpen]=useState(false),ref=useRef<HTMLDivElement>(null);
  useEffect(()=>{function close(e:KeyboardEvent){if(e.key==="Escape")setOpen(false)}function outside(e:PointerEvent){if(ref.current&&!ref.current.contains(e.target as Node))setOpen(false)}window.addEventListener("keydown",close);document.addEventListener("pointerdown",outside);return()=>{window.removeEventListener("keydown",close);document.removeEventListener("pointerdown",outside)}},[]);
  const nav=(items:Section[])=>items.map(s=><Link key={s} href={sectionPaths[s]} aria-current={tab===s?"page":undefined} className={"navlink "+(tab===s?"active":"")} onClick={()=>setMenu(false)}><Icon name={s}/><span>{navLabel[s]||s}</span></Link>);
- return <div className="shell mission-shell premium-shell">
+ return <div className={"shell mission-shell premium-shell"+(tab==="Hub"?" director-home-shell":"")}>
   <aside className={"sidebar "+(menu?"expanded":"")}>
    <Link className="brand" href="/" onClick={()=>setMenu(false)} aria-label="NBO home"><span className="brand-line"><svg viewBox="0 0 24 38" aria-hidden="true"><path d="M15.1 0 2.7 21.4h8.1L7.7 38 21.3 15.2h-8.1z"/></svg>NBO <span style={{fontSize:12,letterSpacing:".02em",marginLeft:9,fontWeight:650,color:"var(--ui-subtle)"}}>STUDIO</span></span><small>AI DEVELOPMENT CONTROL</small></Link>
    <p className="side-label">HEADQUARTERS</p><nav aria-label="Primary navigation">{nav(mainNav)}</nav>
@@ -25,7 +25,7 @@ export default function HubShell({tab,current,projects,menu,setMenu,loading,erro
   </aside>
   {menu&&<button className="shade" aria-label="Close navigation" onClick={()=>setMenu(false)}/>}
   <div className="shell-main"><header className="topbar">
-   <div className="top-left"><button type="button" className="iconbtn mobile-menu" aria-label="Toggle navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}><Icon name={menu?"close":"menu"}/></button><span>NBO <i>/</i> <strong>{current|| (tab==="Hub"?"Overview":tab)}</strong></span></div>
+   <div className="top-left"><button type="button" className="iconbtn mobile-menu" aria-label="Toggle navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}><Icon name={menu?"close":"menu"}/></button><span>{tab==="Hub"?"NBO Studio":<>NBO <i>/</i> <strong>{current||tab}</strong></>}</span></div>
    <div className="top-right">
     <div className="mode-switch" role="group" aria-label="Workspace modes">{modes.map(m=><button type="button" key={m} aria-pressed={workspace===m} title={workspaceLabels[m]+" workspace"} onClick={()=>{setWorkspace(m);if(tab!=="Hub")window.location.assign("/")}}><span>{workspaceLabels[m]}</span></button>)}</div>
     <span className="live-status"><b className={errors?"amber":""}/>{loading?"Syncing":errors?"Partial source":"GitHub connected"}</span>
