@@ -1,3 +1,21 @@
+# December 9, 2026 — Two-project director dashboard candidate
+
+Scope: simplify the existing NBO Operations Hub, not create a new dashboard or change Cartilla/LANY source. The homepage shows two projects only; existing prompts, visualizer, colors/day-night, owner review, artwork inventory and secondary tools remain available. No historical content deleted.
+
+## Map A — project and release evidence
+- Cartilla: canonical queue #877. Five workstreams #1324–1328, plus existing Tutor #1073; live GitHub open-list snapshots distinguish draft/open/unavailable, not agent execution. Earlier Dec 9 check: main 5e1c8378; latest READY production 3c559eea. Do not treat this dated revision as a fresh deployment check.
+- LANY: existing #50, not merged at earlier Dec 9 check; contact receiver not verified. Main and latest READY production were 6bcacafd. Business decisions remain owner-gated.
+- Command Center: existing owner-review draft #64, based on the existing branch. No main merge or manual deployment authorized.
+
+## Map B — requested work
+Two-project overview → existing Linear assignment/document links → real GitHub evidence + explicit source timestamp → optional graphs/design preferences → repaired prompt library (repository API fields normalized; full text and metadata displayed). Private custom prompts remain device-local; no public write API. GitHub-linked status is cached and read-only; write-back, autonomous dispatch and end-to-end browser acceptance are not established by this checkpoint. Existing secondary screens remain accessible without deletion.
+
+Completion targets: Dec 9 games/source/images; Dec 10 Tutor/audio/stability; Dec 11 commercial review; Dec 12 acceptance decisions. The canonical queue and latest approvals supersede dated targets.
+
+Earlier status and owner-review records follow unchanged.
+
+---
+
 # December 7, 2026 — Owner review and recovery center
 
 **Current official Hub:** main `c919e60c55e032b1cddfe845903801bb60b0da04`; Vercel production deployment `dpl_F53k7M7wUad7319qDe6xbs4uZobv` reports READY at the same revision. Browser behavior has not been retested in this session. The earlier sections below are historical, not current status.

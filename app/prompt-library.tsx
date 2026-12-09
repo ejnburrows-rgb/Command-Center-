@@ -2,6 +2,7 @@
 import {useEffect,useMemo,useState} from "react";
 import {prompts as builtInPrompts} from "./hub-data";
 import {copyText} from "./hub-ui";
+import {normalizeLibrary} from "../lib/director-board.mjs";
 
 export type PromptItem = {
  id: string;
@@ -20,6 +21,8 @@ type LibraryApiItem = {
  summary: string;
  path: string;
  prompt: string;
+ updatedAt?: string;
+ tags?: string[];
 };
 
 const CUSTOM_KEY = "nbo-custom-prompts";
@@ -95,6 +98,7 @@ export default function PromptLibrary() {
  const [custom, setCustom] = useState<PromptItem[]>([]);
  const [serverItems, setServerItems] = useState<LibraryApiItem[]>([]);
  const [loadingLibrary, setLoadingLibrary] = useState(true);
+ const [libraryError, setLibraryError] = useState("");
  const [selectedId, setSelectedId] = useState<string>("");
  const [showComposer, setShowComposer] = useState(false);
  const [draft, setDraft] = useState({
@@ -109,16 +113,15 @@ export default function PromptLibrary() {
   setCustom(readCustom());
   let active = true;
   fetch("/api/library", {cache: "no-store"})
-   .then(r => r.json())
+   .then(r => {if(!r.ok)throw new Error("Repository library unavailable");return r.json()})
    .then(data => {
     if (!active) return;
-    if (Array.isArray(data?.items)) {
-     setServerItems(data.items);
-    }
+    if(data?.configured===false) setLibraryError("Repository library unavailable. Showing built-in and device-local prompts.");
+    else {const normalized=normalizeLibrary(data);setServerItems(normalized);if(!normalized.length)setLibraryError("No repository prompts returned. Showing built-in and device-local prompts.");}
     setLoadingLibrary(false);
    })
    .catch(() => {
-    if (active) setLoadingLibrary(false);
+    if (active) {setLoadingLibrary(false);setLibraryError("Repository library could not load. Showing built-in and device-local prompts.");}
    });
   return () => {
    active = false;
@@ -134,7 +137,7 @@ export default function PromptLibrary() {
 
  const allItems = useMemo(() => {
   const seen = new Set<string>();
-  const combined: (PromptItem & {path?: string; isCustom?: boolean; stageGroup?: StageFilterId})[] = [];
+  const combined: (PromptItem & {path?: string; updatedAt?: string; tags?: string[]; isCustom?: boolean; stageGroup?: StageFilterId})[] = [];
 
   for (const c of custom) {
    seen.add(c.id);
@@ -151,7 +154,9 @@ export default function PromptLibrary() {
     project: s.project,
     summary: s.summary,
     prompt: s.prompt,
-    path: s.path
+    path: s.path,
+    updatedAt: s.updatedAt,
+    tags: s.tags
    };
    combined.push({...item, stageGroup: mapToStageFilter(item)});
   }
@@ -229,12 +234,12 @@ export default function PromptLibrary() {
    {/* Compact Studio Header */}
    <div className="lib-studio-header">
     <div>
-     <p className="eyebrow">FULL-STACK AI FIRM INSTRUCTION DECK</p>
+     <p className="eyebrow">YOUR REUSABLE AI PLAYBOOK</p>
      <h1>Master Prompt &amp; Knowledge Library</h1>
      <p className="lib-studio-sub">
       {loadingLibrary
        ? "Indexing markdown files from /content/..."
-       : `${allItems.length} total instructions (${serverItems.length} loaded from /content/) organized into 6 Full-Stack AI stages.`}
+       : `${allItems.length} entries · ${serverItems.length} repository documents · ${custom.length} saved on this device.`}
      </p>
     </div>
     <div className="lib-studio-header-actions">
@@ -248,6 +253,8 @@ export default function PromptLibrary() {
     </div>
    </div>
 
+   {libraryError&&<p role="status" className="warning">{libraryError}</p>}
+   <p className="lib-source-note">Choose a stage, read when to use the instruction, then copy it. Repository files are the shared library; custom copies stay on this device. Historical prompts do not override current project rules or authorize paid work, releases, or database changes.</p>
    {/* Collapsible New Prompt Composer */}
    {showComposer && (
     <section className="panel lib-composer-drawer" aria-label="Save custom prompt">
@@ -321,7 +328,7 @@ export default function PromptLibrary() {
       className="lib-search-input"
       value={query}
       onChange={e => setQuery(e.target.value)}
-      placeholder="Search 98+ prompts (e.g., 04_ANTI_AGREEMENT, mariposas, backup, interview, QA)..."
+      placeholder="Search by task, project, prompt, or source…"
       aria-label="Search prompts"
      />
      <select
@@ -451,7 +458,7 @@ export default function PromptLibrary() {
           <button
            type="button"
            className="btn"
-           onClick={() => saveCustom(custom.filter(x => x.id !== selectedItem.id))}
+           onClick={() => {if(window.confirm("Delete this device-local copy?"))saveCustom(custom.filter(x => x.id !== selectedItem.id))}}
           >
            Delete
           </button>
@@ -464,6 +471,12 @@ export default function PromptLibrary() {
         <p>{selectedItem.summary}</p>
        </div>
 
+       <div className="lib-context-grid">
+        <div><strong>BEFORE YOU USE IT</strong><p>Provide the current project, source link, intended visible result, constraints, and any required approval. Review the actual instruction below before copying.</p></div>
+        <div><strong>WHAT TO EXPECT</strong><p>{selectedItem.stageGroup==="Start & Spec"?"A bounded plan and acceptance criteria.":selectedItem.stageGroup==="Quality & Backups"?"Evidence, findings and unresolved risks.":selectedItem.stageGroup==="Cartilla Games & Art"?"Source-faithful output, current route and visual evidence.":"A concrete result appropriate to the prompt, with proof and remaining work."} Never treat a plan or agent message as a completed delivery.</p></div>
+        <div><strong>SOURCE</strong><p>{selectedItem.path?<a href={"https://github.com/ejnburrows-rgb/Command-Center-/blob/main/"+selectedItem.path} target="_blank" rel="noreferrer">Open original in GitHub ↗</a>:selectedItem.isCustom?"Device-local custom copy":"Built-in instruction"}</p><p>{selectedItem.updatedAt||"Source date not recorded"}</p></div>
+        <div><strong>USE WITH CARE</strong><p>Latest owner request and repository rules win. No automatic launch, spend, merge, or deployment. {selectedItem.tags?.length?"Tags: "+selectedItem.tags.join(", "):""}</p></div>
+       </div>
        <div className="lib-editor-window">
         <div className="lib-editor-statusbar">
          <span>PROMPT SOURCE · MARKDOWN</span>
